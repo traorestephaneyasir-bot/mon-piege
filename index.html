@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Piège</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        background: url("https://i.ibb.co/4fMqS7Q/dark-skulls.jpg") center center fixed;
+        background-size: cover;
+        color: black;
+    }
+
+    .top-text {
+        position: fixed;
+        top: 10px;
+        width: 100%;
+        text-align: center;
+        font-size: 40px;
+        color: #011b01;
+        font-weight: bold;
+        text-shadow: 0 0 15px #011401;
+        z-index: 10;
+    }
+
+    .error-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        text-align: center;
+        z-index: 5;
+    }
+
+    .error {
+        font-size: 30px;
+        color: red;
+        animation: blink 0.3s infinite alternate;
+        margin: 5px;
+    }
+
+    @keyframes blink {
+        from { opacity: 0.2; }
+        to { opacity: 1; }
+    }
+
+    #stop {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 15px 40px;
+        background: red;
+        color: rgb(24, 23, 23);
+        border: none;
+        border-radius: 10px;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        z-index: 20;
+    }
+</style>
+</head>
+<body>
+
+<div class="top-text">⚠ Tu es tombé dans mon piège, tu n’aurais pas dû me faire ça ⚠</div>
+
+<div class="error-container" id="errorBox"></div>
+<button id="stop">Arrêter</button>
+
+<script>
+    const box = document.getElementById("errorBox");
+
+    function spawnError() {
+        const e = document.createElement("div");
+        e.className = "error";
+        e.innerText = "⚠ ERREUR CRITIQUE ⚠";
+        e.style.position = "absolute";
+        e.style.top = Math.random() * 100 + "%";
+        e.style.left = Math.random() * 100 + "%";
+        box.appendChild(e);
+
+        setTimeout(() => e.remove(), 10000);
+    }
+
+    setInterval(spawnError, 100);
+
+    document.getElementById("stop").onclick = function() {
+        window.location.href = "tel:02057639";
+        alert("charo 44 tu vas tellement lire l'heure");
+        alert("your phone is in mypossession");
+        alert("eteint ton téléphne et tu porras peut être retrouver le controle");
+    };
+</script>
+
+</body>
+</html>
